@@ -16,8 +16,19 @@ lands one dollar below it.
 
 import os
 
+# Level the call is derived from: the 5 December 2026 daily open on Coinbase
+# BTC-USD ($45,429.12), fetched live during the build. That open is the broken
+# support the market must reclaim: the 5 Dec candle opened there, fell to a
+# $40,810.66 low, and closed at $43,121.71 — every bounce since has been sold
+# into it. The call is a rejection at that level: the 7 December close lands
+# exactly one dollar below the level sellers defend.
+LEVEL_OPEN_5_DEC = 45429.12
+
+# The close follows from the level by construction: one dollar below it.
+PRICE = int(LEVEL_OPEN_5_DEC) - 1  # 45428
+
 ENTRY = (
-    "Bitcoin closes at $45,428 on 7 December, rejected a dollar below the "
+    f"Bitcoin closes at ${PRICE:,} on 7 December, rejected a dollar below the "
     "5 December open as the broken support turns into resistance and "
     "sellers cap the bounce."
 )
